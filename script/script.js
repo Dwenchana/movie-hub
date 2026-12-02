@@ -97,6 +97,8 @@ async function countRows(table, status) {
 }
 
 async function loadStats() {
+  if (!$('stat-total')) return;
+
   const [total, plan, watching, done] = await Promise.all([
     countRows('movies'),
     countRows('watchlist_items', STATUS.plan),
